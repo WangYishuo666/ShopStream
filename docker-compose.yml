@@ -1,4 +1,4 @@
-# =====================================================================
+﻿# =====================================================================
 #  ShopStream - complete stack in one file.
 #  Start everything with:   docker compose up -d --build
 #
@@ -74,6 +74,12 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
     volumes:
       - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
     networks:
       - shopstream-net
 
@@ -152,7 +158,7 @@ services:
       mysql-product:
         condition: service_healthy
       kafka:
-        condition: service_started
+        condition: service_healthy
       redis:
         condition: service_healthy
       config-server:
@@ -162,6 +168,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       REDIS_PASSWORD: shopstream-redis
+      KAFKA_BOOTSTRAP: kafka:9092
       SPRING_APPLICATION_JSON: |
         {
           "spring": {
@@ -196,13 +203,14 @@ services:
       mysql-order:
         condition: service_healthy
       kafka:
-        condition: service_started
+        condition: service_healthy
       product-service-1:
         condition: service_started
       config-server:
         condition: service_started
     environment:
       CONFIG_SERVER_URI: "http://config-server:8888"
+      KAFKA_BOOTSTRAP: kafka:9092
       SPRING_APPLICATION_JSON: |
         {
           "spring": {
@@ -250,7 +258,7 @@ services:
       elasticsearch:
         condition: service_healthy
       kafka:
-        condition: service_started
+        condition: service_healthy
       config-server:
         condition: service_started
     environment:
@@ -268,7 +276,7 @@ services:
     container_name: notification-service
     depends_on:
       kafka:
-        condition: service_started
+        condition: service_healthy
       config-server:
         condition: service_started
     environment:

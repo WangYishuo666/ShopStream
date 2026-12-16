@@ -17,7 +17,7 @@ public class ProductEventListener {
 
     private final ProductSearchRepository repository;
 
-    @KafkaListener(topics = "${app.topics.product-events}", groupId = "search-service")
+    @KafkaListener(topics = "${app.topics.product-events:product-events}", groupId = "search-service")
     public void onProductEvent(ProductEvent event) {
         if (event == null || event.getId() == null) {
             log.warn("Ignoring empty product event");

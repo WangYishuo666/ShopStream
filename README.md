@@ -85,6 +85,16 @@ start-up). Check the state with:
 docker compose ps
 ```
 
+If you already ran earlier single-container experiments on the same machine,
+remove them first — they hold the container names `kafka`, `eureka-server`
+and `order-service` and the host port 8080:
+
+```bash
+docker rm -f kafka eureka-server order-service product-service
+```
+
+Docker Desktop needs roughly 6 GB of RAM for the whole stack.
+
 Everything is reached through the gateway on **http://localhost:8080**.
 No other service publishes a port to the host, so the internal network is the
 only way to reach them.
@@ -150,8 +160,11 @@ docker compose down -v       # also deletes the data volumes
 `q` is given the derived repository method is used; the combined case is built
 with `ElasticsearchOperations` and a `CriteriaQuery`.
 
-The index is filled by `product-events`, so on a completely fresh stack the
-index is empty until a product is created or updated once.
+The index is filled by `product-events`. On top of that, `IndexBootstrap` runs
+once after start-up and pulls the current catalogue from `product-service`
+(resolved through Eureka) so a brand new Elasticsearch node is never empty
+while MySQL already holds products. Documents whose product disappeared are
+removed at the same time.
 
 ---
 

@@ -254,9 +254,11 @@ the real containers, not mocks:
 
 ## 10. Limitations and next steps
 
-- The search index is fed only by events, so a brand-new stack has an empty
-  index until the first product is created or updated. A startup re-index
-  endpoint (pull all products through Feign, bulk index) would remove that.
+- The search index is fed by events; a cold Elasticsearch node is filled once
+  at start-up by `IndexBootstrap`, which pulls the catalogue from
+  `product-service` through Eureka. The bootstrap is best-effort: it retries a
+  few times and then leaves the work to `product-events`, so it never blocks
+  start-up.
 - Notification is a log line by design (the assignment asks for "emails"); a
   real implementation would add a mail adapter and a dead-letter topic.
 - Kafka runs as a single broker with replication factor 1 — enough for the
