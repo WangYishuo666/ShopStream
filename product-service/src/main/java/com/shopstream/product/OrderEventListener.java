@@ -5,6 +5,7 @@ import com.shopstream.events.OrderEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
@@ -30,6 +31,9 @@ public class OrderEventListener {
     private String inventoryEventsTopic;
 
     @KafkaListener(topics = "${app.topics.order-events:order-events}", groupId = "product-service")
+    // Step 4.5: a reserved reservation changes the stock, so the cached
+    // GET /products/{id} entries are dropped with @CacheEvict as well.
+    @CacheEvict(cacheNames = "products", allEntries = true)
     public void onOrderEvent(OrderEvent event) {
 
         if (event == null || event.getOrderId() == null) {

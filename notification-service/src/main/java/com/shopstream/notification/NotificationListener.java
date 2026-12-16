@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class NotificationListener {
 
-    @KafkaListener(topics = "${app.topics.order-events}", groupId = "notification-service")
+    @KafkaListener(topics = "${app.topics.order-events:order-events}", groupId = "notification-service")
     public void onOrderEvent(OrderEvent event) {
         if (event == null || event.getOrderId() == null) {
             return;
@@ -34,7 +34,7 @@ public class NotificationListener {
         }
     }
 
-    @KafkaListener(topics = "${app.topics.inventory-events}", groupId = "notification-service")
+    @KafkaListener(topics = "${app.topics.inventory-events:inventory-events}", groupId = "notification-service")
     public void onInventoryEvent(InventoryEvent event) {
         if (event == null || event.getOrderId() == null) {
             return;

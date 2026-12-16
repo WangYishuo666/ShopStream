@@ -1,20 +1,17 @@
 server:
   port: 8080
+
 spring:
   application:
     name: api-gateway
-  cloud:
-    gateway:
-      routes:
-        - id: product-route
-          uri: lb://product-service
-          predicates:
-            - Path=/product/**
-        - id: order-route
-          uri: lb://order-service
-          predicates:
-            - Path=/order/**
+  # All four routes are declared in GatewayRoutesConfig (path + StripPrefix + lb://),
+  # so there is no second, conflicting route table in this file.
+
 eureka:
   client:
+    register-with-eureka: true
+    fetch-registry: true
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true

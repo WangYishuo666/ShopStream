@@ -1,4 +1,4 @@
-spring:
+﻿spring:
   application:
     name: order-service
   # --- Step 5.2 : shared settings come from config-server ---
@@ -6,7 +6,7 @@ spring:
   config:
     import: "optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}"
   datasource:
-    url: jdbc:mysql://localhost:3307/shopstream?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3307}/${MYSQL_DB:shopstream}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
     password: root123456
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -19,7 +19,7 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -35,7 +35,7 @@ spring:
 
 product:
   service:
-    url: http://localhost:8080/api/products
+    url: ${PRODUCT_SERVICE_URL:http://product-service/products}
 
 logging:
   level:
@@ -50,4 +50,4 @@ eureka:
     register-with-eureka: true
     fetch-registry: true
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
