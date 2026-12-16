@@ -1,0 +1,15 @@
+# cart-service - Redis only, no database of its own
+server:
+  port: 8082
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+
+app:
+  cart:
+    ttl-seconds: 604800   # 7 days, documented in the README

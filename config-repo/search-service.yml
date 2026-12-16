@@ -1,0 +1,16 @@
+# search-service - Elasticsearch read model of the product catalogue
+server:
+  port: 8083
+
+spring:
+  elasticsearch:
+    uris: ${ES_URIS:http://localhost:9200}
+    connection-timeout: 5s
+    socket-timeout: 30s
+  kafka:
+    consumer:
+      group-id: search-service
+
+logging:
+  level:
+    org.springframework.data.elasticsearch.client.WIRE: INFO

@@ -1,0 +1,26 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Run from the config-server folder in VS Code -> ../config-repo
+          # In docker the folder is mounted at /config-repo and the env var wins.
+          search-locations: ${CONFIG_SEARCH_LOCATIONS:file:../config-repo}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+
+logging:
+  level:
+    org.springframework.cloud.config: INFO

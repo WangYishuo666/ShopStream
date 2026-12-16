@@ -1,0 +1,8 @@
+# notification-service - no database, only logs the "email" it would send
+server:
+  port: 8084
+
+spring:
+  kafka:
+    consumer:
+      group-id: notification-service
